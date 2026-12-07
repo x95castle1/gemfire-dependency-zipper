@@ -24,6 +24,15 @@ repositories {
         }
         url = uri("https://packages.broadcom.com/artifactory/gemfire/")
     }
+    // GemFire 10.3+ depends on commercial Spring builds (e.g. spring-web 7.0.10.1)
+    // that are only published to Broadcom's Spring Enterprise repository.
+    maven {
+        credentials {
+            username = System.getenv("GEMFIRE_ARTIFACTORY_USERNAME")
+            password = System.getenv("GEMFIRE_ARTIFACTORY_PASSWORD")
+        }
+        url = uri("https://packages.broadcom.com/artifactory/spring-enterprise/")
+    }
 }
 
 dependencies {
